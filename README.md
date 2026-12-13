@@ -7,17 +7,7 @@ logic is written in C++ and compiled to WebAssembly, so the page shows exact res
 from real C++ code, not a JavaScript copy. Add processes, run an algorithm, read the
 Gantt chart and compare the algorithms on the same workload.
 
-![Dashboard screenshot](docs/screenshot-dashboard.png)
-
-## Screenshots
-
-Start screen: add processes, pick an algorithm, then press **Run schedule**.
-
-![Start screen with the process table and empty results](docs/screenshot-start.webp)
-
-Comparison view: all four algorithms on the same workload.
-
-![Comparison view with the Gantt chart and averages](docs/screenshot-dashboard.png)
+![CPU Scheduling Simulator dashboard](docs/screenshot-start.webp)
 
 ## Features
 
