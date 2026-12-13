@@ -1,5 +1,7 @@
 # CPU Scheduling Simulator
 
+**Live demo:** https://sanjujoji.github.io/cpu-scheduling-simulator-wasm/
+
 A browser dashboard that simulates classic CPU scheduling algorithms. The scheduling
 logic is written in C++ and compiled to WebAssembly, so the page shows exact results
 from real C++ code, not a JavaScript copy. Add processes, run an algorithm, read the
