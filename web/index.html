@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CPU Scheduling Simulator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">CPU</span>
+        <div>
+          <h1>Scheduling Simulator</h1>
+          <p class="subtitle">
+            FCFS, SJF, Round Robin and Priority scheduling computed by a C++ engine
+            compiled to WebAssembly.
+          </p>
+        </div>
+      </div>
+      <div class="engine-state" id="engineState">
+        <span class="dot" id="engineDot"></span>
+        <span id="engineText">Starting engine…</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- Left column: input -->
+      <section class="column">
+        <div class="card">
+          <div class="card-head">
+            <h2>Add process</h2>
+            <span class="hint">Priority 0 is the highest</span>
+          </div>
+          <form id="processForm" class="process-form" novalidate>
+            <label>
+              <span>Process ID</span>
+              <input id="pidInput" type="number" min="1" step="1" value="1" required />
+            </label>
+            <label>
+              <span>Arrival time</span>
+              <input id="arrivalInput" type="number" min="0" step="any" value="0" required />
+            </label>
+            <label>
+              <span>Burst time</span>
+              <input id="burstInput" type="number" min="0.1" step="any" value="5" required />
+            </label>
+            <label>
+              <span>Priority</span>
+              <input id="priorityInput" type="number" min="0" step="1" value="0" required />
+            </label>
+            <button type="submit" class="btn btn-primary">Add process</button>
+          </form>
+          <p class="form-error" id="formError" role="alert"></p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Processes</h2>
+            <span class="hint" id="processCount">0 processes</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="processTable">
+              <thead>
+                <tr>
+                  <th>PID</th>
+                  <th>Arrival</th>
+                  <th>Burst</th>
+                  <th>Priority</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="processBody"></tbody>
+            </table>
+            <p class="empty-state" id="processEmpty">
+              No processes yet. Add one above, or load a sample dataset.
+            </p>
+          </div>
+          <div class="row-actions">
+            <button class="btn btn-ghost" id="clearButton" type="button">Clear all</button>
+            <button class="btn btn-ghost" id="undoSampleButton" type="button">
+              Restore sample
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Sample datasets</h2>
+          </div>
+          <div class="chips" id="sampleChips"></div>
+        </div>
+      </section>
+
+      <!-- Right column: results -->
+      <section class="column">
+        <div class="card">
+          <div class="card-head">
+            <h2>Run schedule</h2>
+          </div>
+          <div class="run-controls">
+            <label class="select-label">
+              <span>Algorithm</span>
+              <select id="algorithmSelect">
+                <option value="fcfs">First Come, First Served</option>
+                <option value="sjf">Shortest Job First (non-preemptive)</option>
+                <option value="rr">Round Robin</option>
+                <option value="priority">Priority (non-preemptive)</option>
+                <option value="all">Compare all algorithms</option>
+              </select>
+            </label>
+            <label class="select-label" id="quantumField">
+              <span>Time quantum</span>
+              <input id="quantumInput" type="number" min="0.1" step="any" value="2" />
+            </label>
+            <button class="btn btn-primary btn-run" id="runButton" type="button">
+              Run schedule
+            </button>
+          </div>
+          <p class="form-error" id="runError" role="alert"></p>
+        </div>
+
+        <div class="card" id="resultsCard">
+          <div class="card-head">
+            <h2 id="resultsTitle">Results</h2>
+            <span class="hint" id="resultsHint"></span>
+          </div>
+
+          <div class="gantt" id="gantt">
+            <p class="empty-state">Run a schedule to see the Gantt chart.</p>
+          </div>
+
+          <div class="averages" id="averages"></div>
+
+          <div class="table-wrap">
+            <table class="data-table" id="statsTable">
+              <thead>
+                <tr>
+                  <th>PID</th>
+                  <th>Arrival</th>
+                  <th>Burst</th>
+                  <th>Start</th>
+                  <th>Completion</th>
+                  <th>Turnaround</th>
+                  <th>Waiting</th>
+                  <th>Response</th>
+                </tr>
+              </thead>
+              <tbody id="statsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" id="comparisonCard">
+          <div class="card-head">
+            <h2>Algorithm comparison</h2>
+            <span class="hint">Same processes, average times</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="comparisonTable">
+              <thead>
+                <tr>
+                  <th>Algorithm</th>
+                  <th>Avg waiting</th>
+                  <th>Avg turnaround</th>
+                  <th>Avg response</th>
+                  <th>CPU use</th>
+                </tr>
+              </thead>
+              <tbody id="comparisonBody"></tbody>
+            </table>
+            <p class="empty-state" id="comparisonEmpty">
+              Run “Compare all algorithms” to fill this table.
+            </p>
+          </div>
+          <div class="bars" id="waitingBars"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Algorithms in C++ • compiled to WebAssembly • no data leaves your browser</span>
+    </footer>
+
+    <script src="samples.js"></script>
+    <script src="wasm/scheduler.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
