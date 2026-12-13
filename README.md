@@ -9,6 +9,16 @@ Gantt chart and compare the algorithms on the same workload.
 
 ![Dashboard screenshot](docs/screenshot-dashboard.png)
 
+## Screenshots
+
+Start screen: add processes, pick an algorithm, then press **Run schedule**.
+
+![Start screen with the process table and empty results](docs/screenshot-start.webp)
+
+Comparison view: all four algorithms on the same workload.
+
+![Comparison view with the Gantt chart and averages](docs/screenshot-dashboard.png)
+
 ## Features
 
 - Add, edit and remove processes (process ID, arrival time, burst time, priority).
